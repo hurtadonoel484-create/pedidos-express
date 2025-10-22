@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedidos Express - Tu tienda online para el hogar</title>
+    <meta property="og:title" content="Pedidos Express" />
+    <meta property="og:description" content="Tu tienda online para productos del hogar con entrega express" />
+    <meta property="og:image" content="https://mocha-cdn.com/og.png" type="image/png" />
+    <meta property="og:url" content="https://getmocha.com" />
+    <meta property="og:type" content="website" />
+    <link rel="shortcut icon" href="https://mocha-cdn.com/favicon.ico" type="image/x-icon" />
+    <link rel="apple-touch-icon" sizes="180x180" href="https://mocha-cdn.com/apple-touch-icon.png" type="image/png" />
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <!-- Logo -->
+                <div class="logo">
+                    <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=80&h=80&fit=crop&crop=center" alt="Pedidos Express" class="logo-img">
+                    <div class="logo-text">
+                        <h1>Pedidos Express</h1>
+                        <span>Tu hogar, nuestra prioridad</span>
+                    </div>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="¿Qué estás buscando?" class="search-input">
+                    <button class="search-btn" onclick="searchProducts()">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="nav">
+                    <a href="#" onclick="showSection('home')" class="nav-link active">
+                        <i class="fas fa-home"></i> Inicio
+                    </a>
+                    <a href="#" onclick="showSection('products')" class="nav-link">
+                        <i class="fas fa-box"></i> Productos
+                    </a>
+                    <a href="#" onclick="showSection('offers')" class="nav-link">
+                        <i class="fas fa-tags"></i> Ofertas
+                    </a>
+                    <a href="#" onclick="showSection('contact')" class="nav-link">
+                        <i class="fas fa-phone"></i> Contacto
+                    </a>
+                </nav>
+
+                <!-- User Actions -->
+                <div class="user-actions">
+                    <!-- Auth Section -->
+                    <div id="authSection" class="auth-section">
+                        <button class="auth-btn" onclick="showLoginModal()">
+                            <i class="fas fa-user"></i> Iniciar Sesión
+                        </button>
+                    </div>
+                    
+                    <!-- User Menu (hidden by default) -->
+                    <div id="userMenu" class="user-menu" style="display: none;">
+                        <div class="user-info">
+                            <i class="fas fa-user"></i>
+                            <span id="userName">Usuario</span>
+                        </div>
+                        <button class="logout-btn" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                        </button>
+                    </div>
+
+                    <!-- Cart Button -->
+                    <button class="cart-btn" onclick="toggleCart()">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span id="cartCount" class="cart-count">0</span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="mobile-menu">
+                <div class="mobile-search">
+                    <input type="text" id="mobileSearchInput" placeholder="¿Qué estás buscando?" class="search-input">
+                    <button class="search-btn" onclick="searchProductsMobile()">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <nav class="mobile-nav">
+                    <a href="#" onclick="showSection('home'); toggleMobileMenu();" class="nav-link">
+                        <i class="fas fa-home"></i> Inicio
+                    </a>
+                    <a href="#" onclick="showSection('products'); toggleMobileMenu();" class="nav-link">
+                        <i class="fas fa-box"></i> Productos
+                    </a>
+                    <a href="#" onclick="showSection('offers'); toggleMobileMenu();" class="nav-link">
+                        <i class="fas fa-tags"></i> Ofertas
+                    </a>
+                    <a href="#" onclick="showSection('contact'); toggleMobileMenu();" class="nav-link">
+                        <i class="fas fa-phone"></i> Contacto
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Home Section -->
+        <section id="homeSection" class="section active">
+            <!-- Hero Section -->
+            <div class="hero">
+                <div class="container">
+                    <div class="hero-content">
+                        <h2 class="hero-title">
+                            <span class="highlight">Pedidos Express</span><br>
+                            Tu hogar, nuestra prioridad
+                        </h2>
+                        <p class="hero-description">
+                            Descubre miles de productos para el hogar con entrega rápida y segura en toda Bolivia. 
+                            Desde electrodomésticos hasta productos de limpieza, todo lo que necesitas está aquí.
+                        </p>
+                        
+                        <!-- Stats -->
+                        <div class="stats">
+                            <div class="stat">
+                                <div class="stat-icon">
+                                    <i class="fas fa-truck"></i>
+                                </div>
+                                <h3>Envío Express</h3>
+                                <p>Entrega en 24-48 horas</p>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-icon">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <h3>Compra Segura</h3>
+                                <p>Pago 100% protegido</p>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-icon">
+                                    <i class="fas fa-undo-alt"></i>
+                                </div>
+                                <h3>Devoluciones</h3>
+                                <p>30 días garantía</p>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-icon">
+                                    <i class="fas fa-headphones"></i>
+                                </div>
+                                <h3>Soporte 24/7</h3>
+                                <p>Atención personalizada</p>
+                            </div>
+                        </div>
+
+                        <!-- CTA Buttons -->
+                        <div class="cta-buttons">
+                            <button class="btn btn-primary" onclick="showSection('products')">
+                                Comprar Ahora <i class="fas fa-arrow-right"></i>
+                            </button>
+                            <button class="btn btn-secondary" onclick="showSection('offers')">
+                                Ver Ofertas <i class="fas fa-star"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categories Section -->
+            <div class="categories-section">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Nuestras Categorías</h2>
+                        <p>Encuentra todo lo que necesitas para tu hogar</p>
+                    </div>
+
+                    <div class="categories-grid" id="categoriesGrid">
+                        <!-- Categories will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Offers -->
+            <div class="featured-offers">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Ofertas Especiales</h2>
+                        <p>No te pierdas estos descuentos increíbles</p>
+                    </div>
+
+                    <div class="products-grid" id="featuredOffersGrid">
+                        <!-- Featured offers will be populated by JavaScript -->
+                    </div>
+
+                    <div class="text-center">
+                        <button class="btn btn-primary" onclick="showSection('offers')">
+                            Ver Todas las Ofertas <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section id="productsSection" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Nuestros Productos</h2>
+                    <p>Descubre nuestra amplia gama de productos para el hogar</p>
+                </div>
+
+                <!-- Filters -->
+                <div class="filters">
+                    <div class="filter-group">
+                        <label>Categoría:</label>
+                        <select id="categoryFilter" onchange="filterProducts()">
+                            <option value="all">Todas las categorías</option>
+                            <option value="electrodomesticos">Electrodomésticos</option>
+                            <option value="ropa">Ropa</option>
+                            <option value="viveres">Víveres</option>
+                            <option value="limpieza">Limpieza</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Ordenar por:</label>
+                        <select id="sortFilter" onchange="filterProducts()">
+                            <option value="default">Por defecto</option>
+                            <option value="price-low">Precio: Menor a Mayor</option>
+                            <option value="price-high">Precio: Mayor a Menor</option>
+                            <option value="name">Nombre A-Z</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Products Grid -->
+                <div class="products-grid" id="productsGrid">
+                    <!-- Products will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Offers Section -->
+        <section id="offersSection" class="section">
+            <div class="container">
+                <!-- Header -->
+                <div class="offers-header">
+                    <div class="offers-banner">
+                        <i class="fas fa-tags"></i>
+                        <h2>Ofertas Especiales</h2>
+                        <p>¡No te pierdas estos descuentos increíbles!</p>
+                        <div class="limited-time">
+                            <i class="fas fa-clock"></i>
+                            <span>Ofertas por tiempo limitado</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Highlight Box -->
+                <div class="highlight-box">
+                    <div class="highlight-content">
+                        <i class="fas fa-star"></i>
+                        <h3>¡Ofertas Destacadas!</h3>
+                    </div>
+                    <p>
+                        Descuentos de hasta el 25% en productos seleccionados. 
+                        Aprovecha estos precios especiales mientras duren las existencias.
+                    </p>
+                </div>
+
+                <!-- Offers Grid -->
+                <div class="products-grid" id="offersGrid">
+                    <!-- Offers will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contactSection" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Contáctanos</h2>
+                    <p>Estamos aquí para ayudarte en lo que necesites</p>
+                </div>
+
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h3>Ubicación</h3>
+                                <p>Av. 16 de Julio #1234<br>La Paz, Bolivia</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h3>Teléfonos</h3>
+                                <p>+591 2 1234567<br>+591 7 77777777</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h3>Horarios</h3>
+                                <p>Lun - Vie: 8:00 - 18:00<br>Sáb: 9:00 - 16:00<br>Dom: 10:00 - 14:00</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h3>Email</h3>
+                                <p>info@pedidosexpress.bo<br>ventas@pedidosexpress.bo</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="social-section">
+                        <h3>Síguenos en nuestras redes sociales</h3>
+                        <div class="social-links">
+                            <a href="#" class="social-link facebook">
+                                <i class="fab fa-facebook-f"></i>
+                                <span>Facebook</span>
+                            </a>
+                            <a href="#" class="social-link instagram">
+                                <i class="fab fa-instagram"></i>
+                                <span>Instagram</span>
+                            </a>
+                            <a href="#" class="social-link tiktok">
+                                <i class="fab fa-tiktok"></i>
+                                <span>TikTok</span>
+                            </a>
+                            <a href="#" class="social-link whatsapp">
+                                <i class="fab fa-whatsapp"></i>
+                                <span>WhatsApp</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <!-- Company Info -->
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=60&h=60&fit=crop&crop=center" alt="Pedidos Express">
+                        <div>
+                            <h3>Pedidos Express</h3>
+                            <p>Tu hogar, nuestra prioridad</p>
+                        </div>
+                    </div>
+                    <p class="footer-description">
+                        Tu tienda de confianza para productos del hogar con entrega express en Bolivia. 
+                        Calidad garantizada y servicio excepcional.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="showSection('home')">Inicio</a></li>
+                        <li><a href="#" onclick="showSection('products')">Productos</a></li>
+                        <li><a href="#" onclick="showSection('offers')">Ofertas</a></li>
+                        <li><a href="#" onclick="showSection('contact')">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <!-- Categories -->
+                <div class="footer-section">
+                    <h4>Categorías</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="filterByCategory('electrodomesticos')">Electrodomésticos</a></li>
+                        <li><a href="#" onclick="filterByCategory('ropa')">Ropa</a></li>
+                        <li><a href="#" onclick="filterByCategory('viveres')">Víveres</a></li>
+                        <li><a href="#" onclick="filterByCategory('limpieza')">Limpieza</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact & Payment -->
+                <div class="footer-section">
+                    <h4>Contacto y Pagos</h4>
+                    <div class="contact-details">
+                        <p><i class="fas fa-map-marker-alt"></i> La Paz, Bolivia</p>
+                        <p><i class="fas fa-phone"></i> +591 2 1234567</p>
+                        <p><i class="fas fa-phone"></i> +591 7 77777777</p>
+                    </div>
+                    
+                    <div class="payment-methods">
+                        <h5>Métodos de Pago</h5>
+                        <div class="payment-icons">
+                            <div class="payment-icon tigo" title="Tigo Money">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <div class="payment-icon qr" title="QR">
+                                <i class="fas fa-qrcode"></i>
+                            </div>
+                            <div class="payment-icon whatsapp" title="WhatsApp">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <div class="payment-icon card" title="Tarjeta">
+                                <i class="fas fa-credit-card"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="footer-bottom">
+                <p>&copy; 2024 Pedidos Express Bolivia. Todos los derechos reservados.</p>
+                <div class="footer-location">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>La Paz, Bolivia</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div id="cartSidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Carrito de Compras</h3>
+            <button class="cart-close" onclick="toggleCart()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="cart-content">
+            <div id="cartItems" class="cart-items">
+                <!-- Cart items will be populated by JavaScript -->
+            </div>
+            
+            <div id="emptyCart" class="empty-cart">
+                <i class="fas fa-shopping-bag"></i>
+                <h3>Tu carrito está vacío</h3>
+                <p>Agrega algunos productos para comenzar</p>
+                <button class="btn btn-primary" onclick="toggleCart()">Continuar Comprando</button>
+            </div>
+        </div>
+        
+        <div id="cartFooter" class="cart-footer">
+            <div class="cart-total">
+                <span>Total: Bs <span id="cartTotal">0.00</span></span>
+            </div>
+            <button class="btn btn-primary btn-full" onclick="proceedToCheckout()">
+                Proceder al Pago
+            </button>
+        </div>
+    </div>
+
+    <!-- Cart Overlay -->
+    <div id="cartOverlay" class="cart-overlay" onclick="toggleCart()"></div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Iniciar Sesión</h3>
+                <button class="modal-close" onclick="closeModal('loginModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="loginForm" onsubmit="login(event)">
+                    <div class="form-group">
+                        <label for="loginEmail">Correo Electrónico *</label>
+                        <input type="email" id="loginEmail" required>
+                        <div class="error-message" id="loginEmailError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Contraseña *</label>
+                        <input type="password" id="loginPassword" required>
+                        <div class="error-message" id="loginPasswordError"></div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Iniciar Sesión</button>
+                </form>
+                <div class="modal-footer">
+                    <p>¿No tienes cuenta? <a href="#" onclick="showRegisterModal()">Regístrate aquí</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Crear Cuenta</h3>
+                <button class="modal-close" onclick="closeModal('registerModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="registerForm" onsubmit="register(event)">
+                    <div class="form-group">
+                        <label for="registerName">Nombre Completo *</label>
+                        <input type="text" id="registerName" required>
+                        <div class="error-message" id="registerNameError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Correo Electrónico *</label>
+                        <input type="email" id="registerEmail" required>
+                        <div class="error-message" id="registerEmailError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Contraseña *</label>
+                        <input type="password" id="registerPassword" required>
+                        <div class="password-requirements">
+                            Mínimo 8 caracteres, al menos una minúscula, una mayúscula, un número y un símbolo
+                        </div>
+                        <div class="error-message" id="registerPasswordError"></div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Crear Cuenta</button>
+                </form>
+                <div class="modal-footer">
+                    <p>¿Ya tienes cuenta? <a href="#" onclick="showLoginModal()">Inicia sesión aquí</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3>Finalizar Pedido</h3>
+                <button class="modal-close" onclick="closeModal('checkoutModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="checkoutForm" onsubmit="processOrder(event)">
+                    <!-- Order Summary -->
+                    <div class="checkout-section">
+                        <h4>Resumen del Pedido</h4>
+                        <div id="checkoutItems" class="checkout-items">
+                            <!-- Items will be populated by JavaScript -->
+                        </div>
+                        <div class="checkout-total">
+                            <strong>Total: Bs <span id="checkoutTotal">0.00</span></strong>
+                        </div>
+                    </div>
+
+                    <!-- Delivery Information -->
+                    <div class="checkout-section">
+                        <h4>Información de Entrega</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="deliveryName">Nombre Completo *</label>
+                                <input type="text" id="deliveryName" required>
+                                <div class="error-message" id="deliveryNameError"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="deliveryPhone">Teléfono *</label>
+                                <input type="tel" id="deliveryPhone" required>
+                                <div class="error-message" id="deliveryPhoneError"></div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="deliveryAddress">Dirección de Entrega *</label>
+                            <textarea id="deliveryAddress" rows="3" required></textarea>
+                            <div class="error-message" id="deliveryAddressError"></div>
+                        </div>
+                    </div>
+
+                    <!-- Payment Method -->
+                    <div class="checkout-section">
+                        <h4>Método de Pago</h4>
+                        <div class="payment-methods-grid">
+                            <label class="payment-method">
+                                <input type="radio" name="paymentMethod" value="tigo" required>
+                                <div class="payment-method-content">
+                                    <i class="fas fa-mobile-alt"></i>
+                                    <span>Tigo Money</span>
+                                </div>
+                            </label>
+                            <label class="payment-method">
+                                <input type="radio" name="paymentMethod" value="qr" required>
+                                <div class="payment-method-content">
+                                    <i class="fas fa-qrcode"></i>
+                                    <span>QR</span>
+                                </div>
+                            </label>
+                            <label class="payment-method">
+                                <input type="radio" name="paymentMethod" value="whatsapp" required>
+                                <div class="payment-method-content">
+                                    <i class="fab fa-whatsapp"></i>
+                                    <span>WhatsApp</span>
+                                </div>
+                            </label>
+                        </div>
+                        <div class="error-message" id="paymentMethodError"></div>
+                    </div>
+
+                    <!-- Invoice Option -->
+                    <div class="checkout-section">
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="needInvoice" onchange="toggleInvoiceFields()">
+                                <span class="checkmark"></span>
+                                Solicitar Factura
+                            </label>
+                        </div>
+                        
+                        <div id="invoiceFields" class="invoice-fields" style="display: none;">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="invoiceNit">NIT *</label>
+                                    <input type="text" id="invoiceNit">
+                                    <div class="error-message" id="invoiceNitError"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="invoiceName">Razón Social *</label>
+                                    <input type="text" id="invoiceName">
+                                    <div class="error-message" id="invoiceNameError"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full">
+                        Realizar Pedido
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Overlay -->
+    <div id="modalOverlay" class="modal-overlay"></div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
